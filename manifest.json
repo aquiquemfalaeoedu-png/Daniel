@@ -1,0 +1,17 @@
+{
+  "name": "Daniel IA",
+  "short_name": "Daniel",
+  "start_url": "/Daniel/",
+  "scope": "/Daniel/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
