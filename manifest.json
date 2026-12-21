@@ -8,9 +8,9 @@
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "./DANIEL%20grafite%20azul%20e%20branco.webp",
+      "src": "https://flaticon.com",
       "sizes": "512x512",
-      "type": "image/webp",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
