@@ -3,7 +3,7 @@
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
 <meta content="light dark" name="color-scheme"/>
 <meta name="theme-color" content="#000000"/>
-<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="manifest" href="manifest.json"/>
 <link rel="icon" type="image/png" href="icon-192.png"/>
 <link rel="apple-touch-icon" href="icon-192.png"/>
 
@@ -3099,14 +3099,13 @@ b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});document.body.append(b)
 addEventListener('scroll',()=>{const r=document.getElementById('recomendados-daniel');b.classList.toggle('show',!!r&&!r.hidden&&scrollY>600)},{passive:true});})();
 </script>
 <script>
-/* PWA: instalação e uso offline (precisa de manifest.webmanifest, sw.js e icon-*.png na mesma pasta) */
-/* App instalável: o manifesto é gerado pela própria página (não depende de arquivos externos) */
+/* PWA */
 (function(){
  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
  let adiado=null;
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();adiado=e});
  addEventListener('appinstalled',()=>{adiado=null;const b=document.getElementById('instalar-app');if(b)b.hidden=true});
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
  const f=document.querySelector('footer');
  if(f){const b=document.createElement('button');b.id='instalar-app';b.className='backup-btn';b.type='button';b.textContent='📲 Instalar app';
   b.onclick=async()=>{if(adiado){adiado.prompt();try{await adiado.userChoice}catch(e){}adiado=null}else{const t=document.getElementById('toast');if(t){t.textContent='No Chrome: menu ⋮ → Instalar app';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}}};
@@ -3214,4 +3213,3 @@ document.addEventListener('click',e=>{const t=e.target.closest('.card:not(.ultra
 })();
 </script>
 </body></html>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');</script>
